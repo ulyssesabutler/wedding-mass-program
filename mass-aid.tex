@@ -1,0 +1,168 @@
+\documentclass[14pt]{book} % A4 paper size and default 11pt font size
+
+\usepackage[
+  paperwidth=5.5in,
+  paperheight=8.5in,
+  inner=0.75in,
+  outer=0.75in,
+  top=0.75in,
+  bottom=0.75in
+]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[symbol]{footmisc}
+\usepackage{stix}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{fontawesome5}
+\usepackage{lettrine}
+\usepackage{calrsfs}
+\usepackage{tabularx}
+\usepackage{xspace}
+
+\titleformat{\chapter}[hang]
+  {\normalfont\huge\bfseries}
+  {\thechapter}
+  {1em}
+  {}
+
+\newcommand{\weddingrole}[2]{%
+    \noindent
+    \textsc{#1}\quad\dotfill\quad#2\par
+}
+
+\newcommand{\weddingsubrole}[2]{%
+    \hspace*{10pt}
+    \textsc{#1}\quad\dotfill\quad#2\par
+}
+
+\newtcolorbox{sideinfo}[1][]{
+  colback=gray!5,
+  colframe=gray!50,
+  boxrule=0.5pt,
+  sidebyside,
+  sidebyside align=top,
+  sidebyside gap=0pt,
+  lefthand width=10pt,
+  lower separated=false,
+  fontlower=\itshape,
+  #1
+}
+
+\newcommand{\info}[1]{
+\begin{sideinfo}
+    {\small\faInfo}
+    \tcblower
+    #1
+\end{sideinfo}
+}
+
+\definecolor{darkedred}{rgb}{0.8, 0.0, 0.0}
+\newcommand{\congregationFormat}[1]{\textit{\textbf{#1}}}
+
+\newcommand{\congregationCross}{\congregationFormat{\faCross}\xspace}
+
+\newcommand{\staff}[2]{
+    \noindent
+    \begin{tabularx}{\textwidth}{p{0.5cm}X}
+        $\mathcal{#1}$ & #2
+    \end{tabularx}
+}
+
+\newcommand{\priest}[1]{\staff{P}{#1}}
+\newcommand{\deacon}[1]{\staff{D}{#1}}
+\newcommand{\reader}[1]{\staff{R}{#1}}
+\newcommand{\music}[1]{\staff{M}{#1}}
+\newcommand{\staffBlank}[1]{\staff{}{#1}}
+\newcommand{\bride}[1]{\staff{A}{#1}}
+\newcommand{\groom}[1]{\staff{U}{#1}}
+
+\newcommand{\congregationMusicInstruction}[1]{
+    \noindent
+    \congregationFormat{
+        \begin{tabularx}{\textwidth}{p{0.5cm}X}
+            \faMusic & \instruction{#1}
+        \end{tabularx}
+    }
+}
+
+\newcommand{\congregation}[1]{
+    \noindent
+    \congregationFormat{
+        \begin{tabularx}{\textwidth}{p{0.5cm}X}
+            $\mathcal{C}$ & #1
+        \end{tabularx}
+    }
+}
+
+\newcommand{\congregationLine}[2]{%
+  & \congregationFormat{#1} & \textit{\footnotesize #2} \\
+}
+
+\newenvironment{congregationTranslation}{\noindent\tabularx{\textwidth}{p{0.5cm}XX}\congregationFormat{$\mathcal{C}$}}{\endtabularx}
+\newenvironment{congregationMusicTranslation}{\noindent\tabularx{\textwidth}{p{0.5cm}XX}\faMusic}{\endtabularx}
+
+\newcommand{\staffLine}[2]{%
+  & #1 & \textit{\footnotesize #2} \\
+}
+
+\newenvironment{priestTranslation}{\noindent\tabularx{\textwidth}{p{0.5cm}XX}$\mathcal{P}$}{\endtabularx}
+\newenvironment{musicTranslation}{\noindent\tabularx{\textwidth}{p{0.5cm}XX}$\mathcal{M}$}{\endtabularx}
+
+
+\newcommand{\congregationBlank}[1]{
+    \noindent
+    \congregationFormat{
+        \begin{tabularx}{\textwidth}{p{0.5cm}X}
+            & #1
+        \end{tabularx}
+    }
+}
+
+\newcommand{\instruction}[1]{\textit{\footnotesize(#1)}}
+\newcommand{\communionInstruction}[1]{\textit{\large(#1)}}
+
+\newcommand{\congregationIcon}[2]{
+    \noindent
+    \congregationFormat{
+        \begin{tabularx}{\textwidth}{p{0.5cm}Xr}
+            $\mathcal{C}$ & #1 & #2
+        \end{tabularx}
+    }
+}
+\newcommand{\sit}[1]{\congregationIcon{\instruction{#1}}{\faChair}}
+\newcommand{\stand}[1]{\congregationIcon{\instruction{#1}}{\faMale}}
+\newcommand{\kneel}[1]{\congregationIcon{\instruction{#1}}{\faPray}}
+
+\begin{document}
+
+\thispagestyle{empty}
+COVER PAGE \textbf{[REPLACE THIS TEXT WITH COVER PAGE]}
+
+\newpage
+
+\thispagestyle{empty}
+\vspace*{1.5in}
+
+We'd like to take a moment to thank each and every one of you for taking the time to travel here to witness and celebrate the beginning of this new chapter in our lives.
+We are truly grateful that God placed each and every one of you into our lives.
+Whether you have been here to watch us grow from the moment we were born or have just recently come into our lives as friends, all of you in one way or another have made an impression on our lives as we grew into the people we are today.
+It means a lot to us that you can be with us here today.
+
+To our loving parents, we'd like to extend an additional thank you.
+For if it wasn't for their loving support and sacrifices they have made over the years, we surely wouldn't be here today.
+We are indebted to all the love and care you contributed to make our wedding day as special as it could be. 
+
+\noindent
+\hspace*{0.5\textwidth}Yours sincerely,\\
+\hspace*{0.5\textwidth}\textit{\textemdash{} Anna and Ulysses}
+
+\input{sections/title-page.tex}
+
+\tableofcontents
+
+\input{sections/guide.tex}
+\input{sections/order-of-the-mass.tex}
+
+\end{document}
