@@ -21,6 +21,7 @@
 \usepackage{tabularx}
 \usepackage{xspace}
 \usepackage{hanging}
+\usepackage{pdfpages}
 
 \titleformat{\chapter}[hang]
   {\normalfont\huge\bfseries}
@@ -138,10 +139,7 @@
 
 \begin{document}
 
-\thispagestyle{empty}
-COVER PAGE \textbf{[REPLACE THIS TEXT WITH COVER PAGE]}
-
-\newpage
+\includepdf[pages=1,fitpaper=true,pagecommand={\thispagestyle{empty}}]{cover.pdf}
 
 \thispagestyle{empty}
 \vspace*{1.5in}
@@ -166,8 +164,7 @@ We are indebted to all the love and care you contributed to make our wedding day
 \input{sections/guide.tex}
 \input{sections/order-of-the-mass.tex}
 
-\newpage
 \thispagestyle{empty}
-BACK PAGE \textbf{[REPLACE THIS TEXT WITH BACK PAGE]}
+\includepdf[pages=1,fitpaper=true,pagecommand={\thispagestyle{empty}}]{back.pdf}
 
 \end{document}
