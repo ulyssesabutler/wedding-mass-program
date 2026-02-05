@@ -137,25 +137,16 @@
 \newcommand{\stand}[1]{\congregationIcon{\instruction{#1}}{\faMale}}
 \newcommand{\kneel}[1]{\congregationIcon{\instruction{#1}}{\faPray}}
 
+\newcommand{\musiccredit}[1]{%
+  {\raggedleft\footnotesize #1\par}%
+}
+
+\let\cleardoublepage\clearpage
+
 \begin{document}
 
-\includepdf[pages=1,fitpaper=true,pagecommand={\thispagestyle{empty}}]{cover.pdf}
-
-\thispagestyle{empty}
-\vspace*{1.5in}
-
-We'd like to take a moment to thank each and every one of you for taking the time to travel here to witness and celebrate the beginning of this new chapter in our lives.
-We are truly grateful that God placed each and every one of you into our lives.
-Whether you have been here to watch us grow from the moment we were born or have just recently come into our lives as friends, all of you in one way or another have made an impression on our lives as we grew into the people we are today.
-It means a lot to us that you can be with us here today.
-
-To our loving parents, we'd like to extend an additional thank you.
-For if it wasn't for their loving support and sacrifices they have made over the years, we surely wouldn't be here today.
-We are indebted to all the love and care you contributed to make our wedding day as special as it could be. 
-
-\noindent
-\hspace*{0.5\textwidth}Yours sincerely,\\
-\hspace*{0.5\textwidth}\textit{\textemdash{} Anna and Ulysses}
+%\includepdf[pages=1,fitpaper=true,pagecommand={\thispagestyle{empty}}]{cover.pdf}
+%\input{sections/thank-you.tex}
 
 \input{sections/title-page.tex}
 
@@ -164,7 +155,6 @@ We are indebted to all the love and care you contributed to make our wedding day
 \input{sections/guide.tex}
 \input{sections/order-of-the-mass.tex}
 
-\thispagestyle{empty}
-\includepdf[pages=1,fitpaper=true,pagecommand={\thispagestyle{empty}}]{back.pdf}
+%\includepdf[pages=1,fitpaper=true,pagecommand={\thispagestyle{empty}}]{back.pdf}
 
 \end{document}
