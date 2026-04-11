@@ -19,7 +19,7 @@ SPINE_IN := 0.09
 
 .PHONY: all clean
 
-all: interior.pdf cover.pdf booklet.pdf
+all: interior.pdf cover.pdf
 
 # Compile LaTeX source to the raw body PDF at trim size (5.5" x 8.5")
 body.pdf: $(MAIN) $(SECTIONS)
